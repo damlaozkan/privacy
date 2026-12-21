@@ -53,7 +53,7 @@
 
 <h2>3. Leaderboard (nickname and scores)</h2>
 <p>The games Sound Game, Shadow Match, True or False and Guess the Name have a Leaderboard. It is the only feature that sends information to a database we manage.</p>
-<p><strong>When it is used.</strong> <strong>Scores are sent by default.</strong> At the end of every game in the four games above, the score is sent to the Leaderboard automatically, even if nobody has ever opened the Leaderboard. If no nickname has been set, the score is sent with a general name ("Player", or the word for it in the app's language, such as "Oyuncu" in Turkish). When someone opens the Leaderboard, the app asks "What's your nickname?"; a parent can also set the nickname in the menu under <strong>Change nickname</strong>. Skipping the question keeps the general name. Once a nickname is set, it is used for the next new records. There is no setting to stop scores from being sent (see section 16).</p>
+<p><strong>When it is used.</strong> <strong>Scores are sent by default.</strong> At the end of every game in the four games above, the score is sent to the Leaderboard automatically, even if nobody has ever opened the Leaderboard. If there is no internet connection, the score is kept on the device and sent the next time the app is online (see section 7). If no nickname has been set, the score is sent with a general name ("Player", or the word for it in the app's language, such as "Oyuncu" in Turkish). When someone opens the Leaderboard, the app asks "What's your nickname?"; a parent can also set the nickname in the menu under <strong>Change nickname</strong>. Skipping the question keeps the general name. Once a nickname is set, it is used for the next new records. There is no setting to stop scores from being sent (see section 16).</p>
 <p><strong>What is sent</strong> (to Google Firebase Cloud Firestore, a database service run by Google):</p>
 <ul>
 <li>the nickname (free text, up to 20 characters),</li>
@@ -111,11 +111,12 @@
 <p>The app offers a one-time "Remove ads" purchase in Parent Settings, behind the parental gate. Payments are handled entirely by Apple (App Store) or Google (Google Play) under their terms and privacy policies. We do not receive your name, card number or any other payment details. The app only learns from the store whether the purchase succeeded or can be restored, and saves a simple "ads removed" flag on the device.</p>
 
 <h2>7. Data kept only on the device</h2>
-<p>These are saved in the app's own storage on the phone or tablet. They are never sent to us:</p>
+<p>These are saved in the app's own storage on the phone or tablet. They are never sent to us, except where a copy goes to the Leaderboard as noted below:</p>
 <ul>
 <li>favourite animals, the sticker album, and the date and streak of the daily sticker reward,</li>
 <li>app language and light/dark theme,</li>
 <li>the leaderboard nickname and the random number described in section 3 (a copy is also on the Leaderboard),</li>
+<li>if a game ends without an internet connection: its Leaderboard score (the game, nickname, score, number of questions and the time the game ended), kept only until it can be sent to the Leaderboard (section 3); a score older than 60 days is not sent and is deleted the next time the app opens,</li>
 <li>reminder settings (on/off and time), the "ads removed" flag, and (on iPhone/iPad) a saved copy of the list of our other apps,</li>
 <li>simple counters: how many times the app has been opened and how many bonus-sticker ads were watched today (to space out ads), how many games were finished and when the adult was last asked for a rating, and (on Android) when an update message was last shown.</li>
 </ul>
@@ -229,7 +230,7 @@ Email: <a href="mailto:agacizeytin33@gmail.com">agacizeytin33@gmail.com</a></p>
 
 <h2>3. Liderlik Tablosu (takma ad ve skorlar)</h2>
 <p>Ses Oyunu, Gölge Eşleştirme, Doğru / Yanlış ve Adını Tahmin Et oyunlarında bir Liderlik Tablosu vardır. Bizim yönettiğimiz bir veritabanına bilgi gönderen tek özellik budur.</p>
-<p><strong>Ne zaman kullanılır.</strong> <strong>Skorlar varsayılan olarak gönderilir.</strong> Yukarıdaki dört oyunun her birinde oyun bitince skor, Liderlik Tablosu hiç açılmamış olsa bile otomatik olarak Liderlik Tablosu'na gönderilir. Takma ad belirlenmemişse skor genel bir adla ("Oyuncu" ya da uygulama dilindeki karşılığı, örneğin İngilizcede "Player") gönderilir. Biri Liderlik Tablosu'nu açtığında uygulama "Takma adın ne?" diye sorar; ebeveyn takma adı menüdeki <strong>Takma adı değiştir</strong> bölümünden de belirleyebilir. Soruyu atlamak genel adı korur. Takma ad belirlendikten sonra sonraki yeni rekorlarda bu ad kullanılır. Skor gönderimini durduracak bir ayar yoktur (bkz. 16. bölüm).</p>
+<p><strong>Ne zaman kullanılır.</strong> <strong>Skorlar varsayılan olarak gönderilir.</strong> Yukarıdaki dört oyunun her birinde oyun bitince skor, Liderlik Tablosu hiç açılmamış olsa bile otomatik olarak Liderlik Tablosu'na gönderilir. İnternet bağlantısı yoksa skor cihazda tutulur ve uygulama bir sonraki çevrimiçi olduğunda gönderilir (bkz. 7. bölüm). Takma ad belirlenmemişse skor genel bir adla ("Oyuncu" ya da uygulama dilindeki karşılığı, örneğin İngilizcede "Player") gönderilir. Biri Liderlik Tablosu'nu açtığında uygulama "Takma adın ne?" diye sorar; ebeveyn takma adı menüdeki <strong>Takma adı değiştir</strong> bölümünden de belirleyebilir. Soruyu atlamak genel adı korur. Takma ad belirlendikten sonra sonraki yeni rekorlarda bu ad kullanılır. Skor gönderimini durduracak bir ayar yoktur (bkz. 16. bölüm).</p>
 <p><strong>Gönderilenler</strong> (Google'ın işlettiği bir veritabanı hizmeti olan Google Firebase Cloud Firestore'a):</p>
 <ul>
 <li>takma ad (serbest metin, en fazla 20 karakter),</li>
@@ -287,11 +288,12 @@ Email: <a href="mailto:agacizeytin33@gmail.com">agacizeytin33@gmail.com</a></p>
 <p>Uygulama, Ebeveyn Ayarları'nda ebeveyn kilidinin arkasında tek seferlik bir "Reklamları kaldır" satın alımı sunar. Ödemeler tamamen Apple (App Store) ya da Google (Google Play) tarafından, kendi koşulları ve gizlilik politikalarına göre işlenir. Adınızı, kart numaranızı ya da başka bir ödeme bilgisini almayız. Uygulama mağazadan yalnızca satın almanın başarılı olup olmadığını ya da geri yüklenip yüklenemeyeceğini öğrenir ve cihaza basit bir "reklamlar kaldırıldı" işareti kaydeder.</p>
 
 <h2>7. Yalnızca cihazda tutulan veriler</h2>
-<p>Bunlar telefon ya da tabletteki uygulamanın kendi depolama alanına kaydedilir. Bize asla gönderilmez:</p>
+<p>Bunlar telefon ya da tabletteki uygulamanın kendi depolama alanına kaydedilir. Aşağıda Liderlik Tablosu'na bir kopyası gittiği belirtilenler dışında bize asla gönderilmez:</p>
 <ul>
 <li>favori hayvanlar, çıkartma albümü ve günlük çıkartma ödülünün tarihi ve serisi,</li>
 <li>uygulama dili ve açık/koyu tema,</li>
 <li>liderlik tablosu takma adı ve 3. bölümde anlatılan rastgele numara (bir kopyası Liderlik Tablosu'nda da bulunur),</li>
+<li>internet bağlantısı yokken biten bir oyunun Liderlik Tablosu skoru (oyun, takma ad, skor, soru sayısı ve oyunun bittiği zaman); yalnızca Liderlik Tablosu'na gönderilebilene kadar tutulur (3. bölüm); 60 günden eski bir skor gönderilmez ve uygulama bir sonraki açılışta onu siler,</li>
 <li>hatırlatma ayarları (açık/kapalı ve saat), "reklamlar kaldırıldı" işareti ve (iPhone/iPad'de) diğer uygulamalarımız listesinin kayıtlı bir kopyası,</li>
 <li>basit sayaçlar: reklamları aralıklı göstermek için uygulamanın kaç kez açıldığı ve bugün kaç bonus çıkartma reklamı izlendiği; kaç oyun bittiği ve yetişkinden en son ne zaman değerlendirme istendiği; (Android'de) güncelleme mesajının en son ne zaman gösterildiği.</li>
 </ul>
